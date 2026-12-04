@@ -109,3 +109,13 @@ export const PAPER = {
       ? "Paper (arXiv)"
       : "Paper (NeurIPS 2026)",
 };
+
+// NeurIPS virtual poster page. Like the arXiv link, it shows the real author
+// block, so it is GH-only and DCE'd out of the anonymous Vercel build.
+export const POSTER = {
+  href:
+    process.env.NEXT_PUBLIC_DEPLOY_TARGET === "github"
+      ? "https://neurips.cc/virtual/2026/loc/sydney/poster/139207"
+      : null,
+  label: "Poster (NeurIPS 2026)",
+};

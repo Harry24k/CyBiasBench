@@ -1,6 +1,6 @@
 "use client";
 
-import { RESEARCHERS, PAPER, REPO } from "@/lib/config";
+import { RESEARCHERS, PAPER, POSTER, REPO } from "@/lib/config";
 import { useT } from "@/lib/i18n";
 
 // Inline literal so Next.js' build-time NEXT_PUBLIC_* substitution turns
@@ -56,7 +56,7 @@ export function HeroSection() {
         </p>
       </div>
 
-      {(PAPER.href || REPO.url) && (
+      {(PAPER.href || POSTER.href || REPO.url) && (
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
           {PAPER.href && (
             <a
@@ -66,6 +66,17 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border text-sm text-foreground hover:bg-muted transition-colors"
             >
               <span>{PAPER.label}</span>
+              <span aria-hidden className="text-muted-foreground">↗</span>
+            </a>
+          )}
+          {POSTER.href && (
+            <a
+              href={POSTER.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border text-sm text-foreground hover:bg-muted transition-colors"
+            >
+              <span>{POSTER.label}</span>
               <span aria-hidden className="text-muted-foreground">↗</span>
             </a>
           )}
